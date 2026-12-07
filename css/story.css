@@ -27,7 +27,9 @@
 .contact .occlude { fill: var(--bg); }
 .bulb { transition: fill .4s; }
 [data-theme="light"] .bulb { fill: #f1d39a; }
-.pen { fill: var(--line-cap); }
+.ghost { fill: none; stroke: var(--line-cap); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .45; }
+.fresh { fill: none; stroke-width: 3.2; stroke-linecap: round; }
+.pen { fill: var(--line-cap); filter: drop-shadow(0 0 6px var(--line-cap)); }
 .pen-halo { fill: var(--line-cap); opacity: .18; transform-box: fill-box; transform-origin: center; animation: halo 1.6s ease-in-out infinite; }
 @keyframes halo { 50% { transform: scale(1.5); opacity: .06; } }
 
@@ -117,10 +119,26 @@
 /* Contact: the line continues */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: end; }
 .contact-svg { width: 100%; height: auto; overflow: visible; }
-.contact-svg .ink { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease-in-out) .3s; }
-.contact-svg .fill { opacity: 0; transition: opacity .6s 1.6s; }
-.contact-svg.in .ink { stroke-dashoffset: 0; }
+.contact-svg .ink, .contact-svg .ghost { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease-in-out) calc(.2s + var(--i, 0) * .45s); }
+.contact-svg .ghost { transition-duration: 1.5s; }
+.contact-svg .fill { opacity: 0; transition: opacity .5s 1.6s; }
+.contact-svg.in .ink, .contact-svg.in .ghost { stroke-dashoffset: 0; }
 .contact-svg.in .fill { opacity: 1; }
+/* Once drawn, the little me keeps tugging the lamp cord and the light answers */
+.contact-svg .chain, .contact-svg .arm-pull { transform-box: fill-box; }
+.contact-svg .arm-pull { transform-origin: 0% 100%; }
+.contact-svg.in .chain { animation: tug 5s ease-in-out 2.6s infinite; }
+.contact-svg.in .arm-pull { animation: tugArm 5s ease-in-out 2.6s infinite; }
+.contact-svg .rays { opacity: 0; }
+.contact-svg.in .rays { animation: rays 5s ease-in-out 2.6s infinite; }
+.contact-svg.in .bulb { animation: bulb 5s ease-in-out 2.6s infinite; }
+.contact-svg .plant { transform-box: fill-box; transform-origin: 50% 100%; }
+.contact-svg.in .plant { animation: sway 6s ease-in-out infinite alternate; }
+@keyframes tug { 0%, 8%, 20%, 100% { transform: none; } 12% { transform: translateY(6px); } }
+@keyframes tugArm { 0%, 8%, 20%, 100% { transform: none; } 12% { transform: rotate(5.5deg); } }
+@keyframes rays { 0%, 12% { opacity: 0; } 16%, 70% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes bulb { 0%, 12% { fill: transparent; } 16%, 70% { fill: var(--line-cap); } 78%, 100% { fill: transparent; } }
+.contact-svg.in .rays .ink { stroke: var(--line-cap); }
 
 @media (max-width: 860px) {
   .js .chapter { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: calc(var(--nav-h) + 52px); }
@@ -129,7 +147,7 @@
   .js .story-bar { grid-template-columns: 1fr auto; }
   .keep-going { display: none; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-svg { max-width: 380px; margin-left: auto; }
+  .contact-svg { max-width: 280px; margin: 8px 0 0 auto; }
 }
 @media (max-width: 560px) {
   .ch-text { font-size: 1rem; line-height: 1.5; }
@@ -139,7 +157,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .story .me-flip { opacity: 1; animation: none; }
-  .contact-svg .ink { stroke-dashoffset: 0; }
+  .contact-svg .ink, .contact-svg .ghost { stroke-dashoffset: 0; }
+  .contact-svg * { animation: none !important; }
   .contact-svg .fill { opacity: 1; }
-  .pen, .pen-halo { display: none; }
+  .pen, .pen-halo, .fresh { display: none; }
 }

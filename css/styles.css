@@ -790,3 +790,24 @@ html.has-cursor input[type="text"] { cursor: text !important; }
 @media (max-width: 760px) {
   .lamp-hint { right: 44px; top: 80px; font-size: 18px; }
 }
+
+/* ---------- Editorial work layout: projects sit on the page, not in cards ---------- */
+.project {
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
+  padding: clamp(48px, 7vw, 96px) 0 0; margin-top: clamp(48px, 7vw, 96px);
+}
+.project + .project { margin-top: clamp(56px, 8vw, 112px); }
+.section-head + .project { margin-top: 0; }
+.project.spot::before { display: none; }
+.project-num { top: 18px; right: 0; }
+.demo { box-shadow: none; border-color: var(--line); border-radius: 14px; background: var(--surface); }
+.demo-label .dot { box-shadow: none; }
+.demo.demo-oidoit { border: 0; background: none; padding: 0; }
+.oi-notes { gap: 0; }
+.oi-notes li { padding: 0; border: 0; background: none; font: italic 400 17px/1.4 var(--font-serif); color: var(--text-3); }
+.oi-notes li::before { display: none; }
+.oi-notes li + li::before { display: inline; content: "·"; width: auto; height: auto; margin: 0 10px; background: none; border-radius: 0; color: var(--text-3); }
+@media (max-width: 860px) {
+  .project { padding-top: 40px; }
+  .project-num { display: block; top: 14px; }
+}
