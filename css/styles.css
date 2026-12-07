@@ -267,7 +267,7 @@ kbd {
 .project + .project { margin-top: clamp(20px, 3vw, 32px); }
 .project.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 .project.flip .project-info { order: 2; }
-.project-num { position: absolute; top: 22px; right: 26px; font-size: 12px; color: var(--text-3); }
+.project-num { position: absolute; top: 20px; right: 26px; font: italic 400 15px/1 var(--font-serif); letter-spacing: 0; text-transform: none; color: var(--text-3); }
 .project-info { padding-top: 8px; }
 .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 12.5px; }
 .badge {
@@ -286,8 +286,10 @@ kbd {
 .points { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
 .points li { position: relative; padding-left: 22px; color: var(--text-2); font-size: 15px; line-height: 1.55; }
 .points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 1.5px; background: var(--p, var(--accent)); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 24px; }
-.tags li { padding: 5px 10px; border-radius: 8px; background: var(--surface-2); font: 500 12px/1.2 var(--font-label); color: var(--text-2); }
+.tags { margin-top: 24px; font-size: 14px; line-height: 1.6; color: var(--text-3); }
+.tags span { margin-right: 6px; font: 500 11px/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.margin-note { margin: -4px 0 14px; font: 400 clamp(30px, 3vw, 40px)/1 var(--font-hand); color: var(--p, var(--accent)); transform: rotate(-3deg); transform-origin: left center; opacity: .9; }
+.oi-out { margin-top: 10px; font-size: 12px; }
 
 /* ---------- Demo shell ---------- */
 .demo {
@@ -787,4 +789,25 @@ html.has-cursor input[type="text"] { cursor: text !important; }
 }
 @media (max-width: 760px) {
   .lamp-hint { right: 44px; top: 80px; font-size: 18px; }
+}
+
+/* ---------- Editorial work layout: projects sit on the page, not in cards ---------- */
+.project {
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
+  padding: clamp(48px, 7vw, 96px) 0 0; margin-top: clamp(48px, 7vw, 96px);
+}
+.project + .project { margin-top: clamp(56px, 8vw, 112px); }
+.section-head + .project { margin-top: 0; }
+.project.spot::before { display: none; }
+.project-num { top: 18px; right: 0; }
+.demo { box-shadow: none; border-color: var(--line); border-radius: 14px; background: var(--surface); }
+.demo-label .dot { box-shadow: none; }
+.demo.demo-oidoit { border: 0; background: none; padding: 0; }
+.oi-notes { gap: 0; }
+.oi-notes li { padding: 0; border: 0; background: none; font: italic 400 17px/1.4 var(--font-serif); color: var(--text-3); }
+.oi-notes li::before { display: none; }
+.oi-notes li + li::before { display: inline; content: "·"; width: auto; height: auto; margin: 0 10px; background: none; border-radius: 0; color: var(--text-3); }
+@media (max-width: 860px) {
+  .project { padding-top: 40px; }
+  .project-num { display: block; top: 14px; }
 }

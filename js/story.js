@@ -32,6 +32,14 @@
   const FIRST = CENTER, LAST = (N - 1) * SCENE_W + CENTER;
   story.style.setProperty('--chapters', N);
 
+  // A faint pencil sketch sits just off every ink line, like a drawing done by hand.
+  $$('.scene .draw', svg).forEach((p) => {
+    const g = p.cloneNode(false);
+    g.setAttribute('class', 'draw ghost');
+    g.setAttribute('transform', 'translate(3 2.5)');
+    p.before(g);
+  });
+
   // Every drawing is revealed as the pen passes over its stretch of the world.
   const strokes = $$('.scene', svg).flatMap((g) => {
     const offset = Number(g.dataset.offset);
@@ -45,6 +53,11 @@
   });
   const baseLen = baseline.getTotalLength();
   baseline.style.strokeDasharray = `${baseLen} ${baseLen}`;
+  // Fresh ink: the last stretch behind the pen glows gold, then dries to ink.
+  const fresh = svg.querySelector('.fresh');
+  const freshGrad = svg.querySelector('#freshInk');
+  const TRAIL = 260;
+  if (fresh) fresh.style.strokeDasharray = `${TRAIL} ${baseLen * 2}`;
 
   let viewW = 1440;
   const measure = () => {
@@ -113,6 +126,11 @@
     svg.setAttribute('viewBox', `${(cam - viewW / 2).toFixed(2)} ${TOP} ${viewW.toFixed(2)} ${VIEW_H}`);
     baseline.style.strokeDashoffset = String(Math.max(0, baseLen - (pen - LINE_START)));
     pens.forEach((c) => c.setAttribute('cx', pen.toFixed(1)));
+    if (fresh) {
+      fresh.style.strokeDashoffset = String(-(pen - LINE_START - TRAIL));
+      freshGrad.setAttribute('x1', (pen - TRAIL).toFixed(1));
+      freshGrad.setAttribute('x2', pen.toFixed(1));
+    }
     strokes.forEach((s) => {
       const f = Math.round(clamp((pen - s.x0) / s.span, 0, 1) * 1000) / 1000;
       if (f !== s.shown) { s.p.style.strokeDashoffset = String(s.len * (1 - f)); s.shown = f; }

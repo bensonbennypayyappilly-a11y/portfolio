@@ -6,10 +6,10 @@ A dependency-free static site (HTML, CSS, vanilla JS). No build step, so it depl
 
 ## What's inside
 
-- **A story in one line (the homepage):** one continuous, film-like panorama in seven chapters, from an engineering degree in Tamil Nadu (with a gopuram), through the UK (Tower Bridge and the London Eye), a flight home to India (the Taj Mahal and an auto-rickshaw), to Recoora, LuvLit and OiDoit. As you scroll, the camera glides along the line with eased inertia, a glowing pen tip draws ahead of it, and each drawing forms as the pen passes. A little line-drawn me walks the whole way and takes a pose at each chapter. Background colours blend continuously, and drawings keep moving on their own: the Eye turns, clouds drift, the lamp sways, the flag flutters.
-- **Selected work:** interactive demos of LuvLit (mini site builder), OiDoit (first-step finder) and Recoora (simulated Stripe alerts).
+- **A story in one line (the homepage):** one continuous, film-like panorama in seven chapters, from an engineering degree in Tamil Nadu (with a gopuram), through the UK (Tower Bridge and the London Eye), a flight home to India (the Taj Mahal and an auto-rickshaw), to Recoora, LuvLit and OiDoit. As you scroll, the camera glides along the line with eased inertia, a glowing pen tip draws ahead of it, and each drawing forms as the pen passes. A little line-drawn me walks the whole way and takes a pose at each chapter. Background colours blend continuously, and drawings keep moving on their own: the Eye turns, clouds drift, the lamp sways, the flag flutters. Every ink line has a faint gold pencil sketch just behind it, and the stretch of line behind the pen glows gold like fresh ink before it dries.
+- **Selected work:** laid out like magazine spreads (no cards), with interactive demos of LuvLit (mini site builder), OiDoit (first-step finder) and Recoora (simulated Stripe alerts).
 - **Toolkit:** hover or tap a skill to see where it was used.
-- **The line continues:** contact, with the little me reaching for the lamp.
+- **The line continues:** contact. The scene draws in order (ground, lamp, me, plant), then the little me keeps tugging the lamp cord and the light switches on.
 - **Pull-cord lamp theme switch:** drag the chain (or click it) to switch on the light. Dark is the default.
 - A custom cursor on desktop, cursor-reactive name letters, word-by-word title reveals, and a command palette (`⌘K` / `Ctrl K` / `/`).
 - Type: Cormorant Garamond (display), Jost (text and labels), Mrs Saint Delafield (signature accents), IBM Plex Mono (code bits).
